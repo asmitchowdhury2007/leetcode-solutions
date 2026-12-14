@@ -1,7 +1,10 @@
 class Solution {
     public int kthSmallest(int[][] matrix, int k) {
         int rows = matrix.length;
-        int cols = matrix[0].length;
+        if(k>rows*rows){
+            return -1;
+        }
+        int cols = rows;
         int low = matrix[0][0];
         int high = matrix[rows-1][cols-1];
         int result = -1;
